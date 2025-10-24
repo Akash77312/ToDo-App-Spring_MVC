@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Add Product</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to right, #74ebd5, #ACB6E5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+
+  .container {
+    background: #fff;
+    padding: 30px 40px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+    width: 400px;
+  }
+
+  h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 25px;
+  }
+
+  table {
+    width: 100%;
+  }
+
+  td {
+    padding: 8px;
+    color: #444;
+  }
+
+  input[type="text"] {
+    width: 95%;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+    transition: border 0.3s ease;
+  }
+
+  input[type="text"]:focus {
+    border-color: #007bff;
+  }
+
+  input[type="submit"],
+  .view-list-btn {
+    background: #007bff;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  input[type="submit"]:hover,
+  .view-list-btn:hover {
+    background: #0056b3;
+  }
+
+  .btn-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+  }
+
+  .error {
+    color: red;
+    font-size: 13px;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h2>Add Item</h2>
+    <form th:action="@{/add}" th:object="${product}" method="post">
+      <table>
+        <tr>
+          <td>Product Id</td>
+          <td><input type="text" th:field="*{pid}" /></td>
+          <td th:if="${#fields.hasErrors('pid')}" th:errors="*{pid}" class="error"></td>
+        </tr>
+        <tr>
+          <td>Product Name</td>
+          <td><input type="text" th:field="*{pname}" /></td>
+          <td th:if="${#fields.hasErrors('pname')}" th:errors="*{pname}" class="error"></td>
+        </tr>
+        <tr>
+          <td>Product Price</td>
+          <td><input type="text" th:field="*{price}" /></td>
+          <td th:if="${#fields.hasErrors('price')}" th:errors="*{price}" class="error"></td>
+        </tr>
+      </table>
+
+      <div class="btn-row">
+        <a th:href="@{/homepage}" class="view-list-btn">View List</a>
+        <input type="submit" value="Save" />
+      </div>
+    </form>
+  </div>
+</body>
+</html>

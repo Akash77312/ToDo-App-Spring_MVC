@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<title>Registration Form</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to right, #74ebd5, #ACB6E5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+
+  .container {
+    background: #fff;
+    padding: 30px 40px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+    width: 420px;
+  }
+
+  h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 25px;
+  }
+
+  table {
+    width: 100%;
+  }
+
+  td {
+    padding: 8px;
+    color: #444;
+  }
+
+  input[type="text"],
+  input[type="password"],
+  input[type="email"] {
+    width: 95%;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+    transition: border 0.3s ease;
+  }
+
+  input[type="text"]:focus,
+  input[type="password"]:focus,
+  input[type="email"]:focus {
+    border-color: #007bff;
+  }
+
+  input[type="submit"],
+  .login-btn {
+    background: #007bff;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  input[type="submit"]:hover,
+  .login-btn:hover {
+    background: #0056b3;
+  }
+
+  p {
+    color: green;
+    text-align: center;
+    font-weight: 500;
+  }
+
+  .error {
+    color: red;
+    font-size: 13px;
+    font-style: italic;
+  }
+
+  .btn-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+  }
+</style>
+</head>
+
+<body>
+  <div class="container">
+    <p th:text="${msg}"></p>
+    <h2>Registration Form</h2>
+    <form th:action="@{/reg}" th:object="${user}" method="post">
+      <table>
+        <tr>
+          <td>Name</td>
+          <td><input type="text" th:field="*{name}" /></td>
+          <td th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="error"></td>
+        </tr>
+        <tr>
+          <td>Email</td>
+          <td><input type="text" th:field="*{email}" /></td>
+          <td th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="error"></td>
+        </tr>
+        <tr>
+          <td>Password</td>
+          <td><input type="text" th:field="*{password}" /></td>
+          <td th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="error"></td>
+        </tr>
+        <tr>
+          <td>Gender</td>
+          <td><input type="text" th:field="*{gender}" /></td>
+          <td th:if="${#fields.hasErrors('gender')}" th:errors="*{gender}" class="error"></td>
+        </tr>
+        <tr>
+          <td>Phone</td>
+          <td><input type="text" th:field="*{phone}" /></td>
+          <td th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}" class="error"></td>
+        </tr>
+      </table>
+
+      <div class="btn-row">
+        <a th:href="@{/login}" class="login-btn">Login</a>
+        <input type="submit" value="Save" />
+      </div>
+    </form>
+  </div>
+</body>
+
+</html>
